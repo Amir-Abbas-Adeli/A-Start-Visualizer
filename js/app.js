@@ -1,35 +1,37 @@
 'use strict';
 
 const grid = document.querySelector(".grid");
-
-if (!grid) {
-	console.log("error!");
-} else {
-	console.log("fine!");
-}
+const statusText = document.querySelector(".statusText");
 
 grid.style.gridTemplateColumns = `repeat(${20}, 20px)`;
-
-
 
 // 2D grid data
 let cells = [];
 let startCell;
 let goalCell;
+let cancelSearch = false;
 
 document.getElementById("generatebtn").addEventListener("click", () => {
-    generateGrid();   
+    generateGrid();
+    statusText.textContent = "Grid Ready";
+    cancelSearch = true;   
 });
 
 document.getElementById("aStarbtn").addEventListener("click", () => {
 	if( startCell && goalCell){
 		aStar(startCell, goalCell);
+		statusText.textContent = "Searching...";
 	} else
 		console.log("grid not generated!")
 });
 
 document.getElementById("clearbtn").addEventListener("click", () => {
-    grid.innerHTML = "";  
+    grid.innerHTML = ""; 
+    cells = [];
+    startCell = null;
+    goalCell = null;
+    cancelSearch = true;
+    statusText.textContent = "A* Navigation Simulation • 20 × 20 Grid" 
 });
 
 function generateGrid() {
@@ -145,7 +147,26 @@ function sleep(ms) {
 	});
 }
 
+function resetSearch(){
+	
+	for( let i= 0; i < cells.length; i++){
+		
+		for( let j = 0; j < cells[i].length; j++){
+			let cell = cells[i][j];
+			cell.gCost = Infinity;
+			cell.hCost = 0;
+			cell.fCost = Infinity;
+			cell.parent = null; 
+			cell.htmlElement.classList.remove("visited");
+			cell.htmlElement.classList.remove("current");
+			cell.htmlElement.classList.remove("shortestPath");
+		}
+	}
+	
+}
+
 async function aStar(start, goal){
+	resetSearch();
 	//intializing startCell
 	start.gCost = 0;
 	start.hCost = heuristicValue(start, goal);
@@ -153,8 +174,12 @@ async function aStar(start, goal){
 
 	let openSet = [start];
 	let closedSet = [];
+	cancelSearch = false;
 
 	while( openSet.length > 0){
+		if (cancelSearch === true){
+			return;
+		}
 		let current = findLowestFCost(openSet);
 		if(current.type !== "start" && current.type !== "goal"){
 			current.htmlElement.classList.add("current");
@@ -164,6 +189,7 @@ async function aStar(start, goal){
 		//check of goal is reached
 		if (current === goal){
 			let temp = current;
+			statusText.textContent = "Shortest Path Found!";
 			while(temp.parent !== null){
 				if(temp.type !== "start" && temp.type !== "goal"){
 				temp.htmlElement.classList.add("shortestPath")
@@ -205,4 +231,6 @@ async function aStar(start, goal){
 
 
 	}
+
+	statusText.textContent = "No Valid Path";
 }
