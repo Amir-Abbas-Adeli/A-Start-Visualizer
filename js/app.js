@@ -139,7 +139,13 @@ function findLowestFCost(openSet){
 	return bestCell;
 }
 
-function aStar(start, goal){
+function sleep(ms) {
+	return new Promise(resolve => {
+		setTimeout(resolve, ms);
+	});
+}
+
+async function aStar(start, goal){
 	//intializing startCell
 	start.gCost = 0;
 	start.hCost = heuristicValue(start, goal);
@@ -150,14 +156,18 @@ function aStar(start, goal){
 
 	while( openSet.length > 0){
 		let current = findLowestFCost(openSet);
-
+		if(current.type !== "start" && current.type !== "goal"){
+			current.htmlElement.classList.add("current");
+			await sleep(20);	
+		}
+		
 		//check of goal is reached
 		if (current === goal){
-			console.log("goal reached!")
 			let temp = current;
 			while(temp.parent !== null){
 				if(temp.type !== "start" && temp.type !== "goal"){
 				temp.htmlElement.classList.add("shortestPath")
+				await sleep(5);
 				}
 				temp = temp.parent;
 			}
@@ -169,7 +179,8 @@ function aStar(start, goal){
 
 
 		if(current.type !== "start" && current.type !== "goal"){
-			current.htmlElement.classList.add("visited")
+			current.htmlElement.classList.remove("current");
+			current.htmlElement.classList.add("visited");
 		}  	
 
 		let neighbors = getNeighbors(current);

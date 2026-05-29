@@ -334,7 +334,10 @@ body {
 }
 
 .current {
-	background: #8B5CF6;
+	background: #6366F1;
+   box-shadow: 0 0 8px rgba(99,102,241,0.35);
+   transform: scale(1.1);
+   z-index: 10;
 }
 
 /* =========================
