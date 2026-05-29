@@ -1,46 +1,6 @@
-*{
-	padding: 0;
-	margin: 0;
-}
- 
-/*~Pale Sky
-#BFDBF7
-Soft as early morning mist, this gentle blue creates a refreshing and airy sense of peace for tranquil settings.*/
-
-/*~Teal
-#1F7A8C
-Deep aquatic hues exude clarity and strength, channeling focus and calm for moments requiring clear decisions.
-*/
-
-/*~Baby Blue Ice
-#92C2F2
-Cool ice tone evokes gentle serenity, inviting clarity and peaceful moments with a delicate, airy vibe.*/
-
-/*~Icy Blue
-#A0DDFF
-Frosty pale blue as fresh as morning ice, serene and pure, encourages clarity and peaceful contemplation.*/
-
-/*Pathfinding Colors
-
-Start         → #6FCF97
-Goal          → #EB5757
-Obstacle      → #495057
-Visited       → #7CC6FE
-Current Node  → #9B8AFB
-Shortest Path → #F2C94C
-Path Cell     → #FFFFFF
-*/
-
-/*Spacing System
-
-8px
-12px
-16px
-24px
-32px
-*/
+```css
 /* =========================
-   GLOBAL STYLES
+   RESET
 ========================= */
 
 * {
@@ -50,15 +10,20 @@ Path Cell     → #FFFFFF
 }
 
 body {
-	font-family: Inter, system-ui, sans-serif;
-	background: ##EEF4F8;
-	color: #1F2937;
+	font-family:
+	Inter,
+	system-ui,
+	sans-serif;
+
+	background: #F5F7FA;
+	color: #111827;
+
 	min-height: 100vh;
 	padding: 24px;
 }
 
 /* =========================
-   PAGE LAYOUT
+   PAGE
 ========================= */
 
 .page-container {
@@ -68,33 +33,54 @@ body {
 }
 
 /* =========================
-   TOP INSTRUCTIONS PANEL
+   SHARED PANEL STYLE
+========================= */
+
+.instructions-panel,
+.control-panel,
+.grid-card {
+
+	background: white;
+
+	border:
+	1px solid #E2E8F0;
+
+	border-radius: 18px;
+
+	box-shadow:
+	0 1px 3px rgba(15,23,42,0.04);
+}
+
+/* =========================
+   HEADER
 ========================= */
 
 .instructions-panel {
-	background: #F8FBFF;
-	border-radius: 20px;
-	padding: 24px;
-	border-left: 6px solid #1F7A8C;
+
+	padding: 28px;
 
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
 	gap: 24px;
-
-	box-shadow: 0 6px 18px rgba(0,0,0,0.08);
 }
 
 .instructions-text h1 {
+
 	font-size: 2rem;
-	color: #1F7A8C;
-	margin-bottom: 8px;
+	font-weight: 700;
+
+	letter-spacing: -1px;
+
+	margin-bottom: 10px;
 }
 
 .instructions-text p {
-	font-size: 1rem;
-	line-height: 1.6;
-	max-width: 600px;
+
+	max-width: 650px;
+
+	color: #6B7280;
+	line-height: 1.7;
 }
 
 /* =========================
@@ -104,26 +90,35 @@ body {
 .legend {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 16px;
+	gap: 10px;
 }
 
 .legend-item {
+
 	display: flex;
 	align-items: center;
 	gap: 8px;
 
-	background: #EEF4F8;
-	padding: 8px 12px;
-	border-radius: 12px;
+	padding: 10px 14px;
+
+	background: #F8FAFC;
+
+	border:
+	1px solid #E2E8F0;
+
+	border-radius: 10px;
+
+	font-size: 0.9rem;
+	color: #374151;
 }
 
 .legend-color {
-	width: 18px;
-	height: 18px;
-	border-radius: 6px;
-}
 
-/* Legend Colors */
+	width: 14px;
+	height: 14px;
+
+	border-radius: 2px;
+}
 
 .start-box {
 	background: #6FCF97;
@@ -145,14 +140,18 @@ body {
 	background: #F2C94C;
 }
 
+
 /* =========================
    MAIN LAYOUT
 ========================= */
 
 .main-layout {
+
 	display: grid;
 	grid-template-columns: 260px 1fr;
+
 	gap: 24px;
+	align-items: start;
 }
 
 /* =========================
@@ -160,21 +159,20 @@ body {
 ========================= */
 
 .control-panel {
-	background: #F8FBFF;
-	border-radius: 20px;
+
 	padding: 24px;
 
 	display: flex;
 	flex-direction: column;
-	gap: 16px;
-
-	box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+	gap: 14px;
 }
 
 .control-panel h2 {
-	color: #1F7A8C;
-	font-size: 1.5rem;
-	margin-bottom: 8px;
+
+	font-size: 1.3rem;
+	font-weight: 700;
+
+	margin-bottom: 10px;
 }
 
 /* =========================
@@ -182,24 +180,29 @@ body {
 ========================= */
 
 .control-panel button {
-	background: #1F7A8C;
-	color: white;
+
+	height: 48px;
 
 	border: none;
 	border-radius: 12px;
 
-	padding: 14px 18px;
+	background: #2563EB;
+	color: white;
 
-	font-size: 1rem;
+	font-size: 0.95rem;
 	font-weight: 600;
 
 	cursor: pointer;
-	transition: 0.2s ease;
+
+	transition:
+	transform 0.18s ease,
+	background 0.18s ease;
 }
 
 .control-panel button:hover {
-	transform: translateY(-2px);
-	opacity: 0.95;
+
+	transform: translateY(-1px);
+	background: #1D4ED8;
 }
 
 /* =========================
@@ -207,24 +210,33 @@ body {
 ========================= */
 
 .stats-panel {
-	margin-top: 12px;
 
-	background: #EEF7FF;
-	border-radius: 16px;
-	padding: 16px;
+	margin-top: 12px;
+	padding: 18px;
+
+	background: #F8FAFC;
+
+	border:
+	1px solid #E2E8F0;
+
+	border-radius: 12px;
 }
 
 .stats-panel h3 {
-	color: #1F7A8C;
+
+	font-size: 1rem;
 	margin-bottom: 12px;
 }
 
 .stats-panel p {
+
 	display: flex;
 	justify-content: space-between;
 
+	font-size: 0.9rem;
+	color: #6B7280;
+
 	margin-bottom: 8px;
-	font-size: 0.95rem;
 }
 
 /* =========================
@@ -234,27 +246,31 @@ body {
 .grid-section {
 	display: flex;
 	justify-content: center;
-	align-items: flex-start;
 }
 
 .grid-card {
-	background: #F8FBFF;
 
-	border-radius: 20px;
-	padding: 24px;
-
-	box-shadow: 0 6px 18px rgba(0,0,0,0.08);
-
+	padding: 32px;
 	width: fit-content;
 }
 
 .grid-header {
-	margin-bottom: 20px;
+
+	margin-bottom: 22px;
 }
 
 .grid-header h2 {
-	color: #1F7A8C;
-	font-size: 1.5rem;
+
+	font-size: 1.4rem;
+	font-weight: 700;
+
+	margin-bottom: 4px;
+}
+
+.grid-header p {
+
+	font-size: 0.95rem;
+	color: #6B7280;
 }
 
 /* =========================
@@ -262,54 +278,63 @@ body {
 ========================= */
 
 .grid {
-	display: grid;
-	gap: 2px;
-	background: #DCE7EF;
 
-	padding: 12px;
-	border-radius: 16px;
+	display: grid;
+
+	gap: 1px;
+
+	background: #DCE3EA;
+
+	padding: 10px;
+
+	border-radius: 10px;
 }
 
 /* =========================
-   CELL STYLING
+   CELL
 ========================= */
 
 .cellElement {
-	width: 20px;
-	height: 20px;
-	border-radius: 4px;
 
-	transition: background-color 0.2s ease;
+	width: 18px;
+	height: 18px;
+
+	background: white;
+
+	transition:
+	background-color 0.15s ease;
 }
 
-/* Pathfinding States */
+/* =========================
+   PATHFINDING COLORS
+========================= */
 
 .path {
 	background: white;
 }
 
 .obstacle {
-	background: #495057;
+	background: #475569;
 }
 
 .start {
-	background: #6FCF97;
+	background: #10B981;
 }
 
 .goal {
-	background: #EB5757;
+	background: #EF4444;
 }
 
 .visited {
-	background: #7CC6FE;
+	background: #93C5FD;
 }
 
 .shortestPath {
-	background: #F2C94C;
+	background: #F59E0B;
 }
 
 .current {
-	background: #9B8AFB;
+	background: #8B5CF6;
 }
 
 /* =========================
@@ -323,12 +348,9 @@ body {
 	}
 
 	.instructions-panel {
+
 		flex-direction: column;
 		align-items: flex-start;
 	}
-
-	.grid-section {
-		justify-content: center;
-	}
 }
-
+```
