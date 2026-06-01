@@ -54,31 +54,74 @@
             <!-- Sidebar -->
             <aside class="control-panel">
 
-                <h2>Controls</h2>
+                <h2>GRID MODE</h2>
+                <div class="grid-modes">
+                    <button id="randomModebtn">Random</button>
+                    <button id="dynamicModebtn">Custom</button>
+                </div>
+                <h2>MODE SETTINGS</h2>
+                    <div class="grid-settings">
+                        <label for="gridWidth">Width</label>
+                        <input
+                            type="number"
+                            id="gridWidth"
+                            min="5"
+                            max="100"
+                            value="20"
+                        >
 
-                <button id="generatebtn">
-                    Generate Grid
-                </button>
+                        <label for="gridHeight">Height</label>
+                        <input
+                            type="number"
+                            id="gridHeight"
+                            min="5"
+                            max="100"
+                            value="20"
+                        >
 
-                <button id="aStarbtn">
-                    Run A*
-                </button>
-
-                <button id="clearbtn">
-                    Clear
-                </button>
+ 
+                    </div>
+                <h2>SIMULATION</h2>
+                <button id="aStarbtn">Run Algorithm</button>
+                <button id="clearbtn">Clear</button>
 
                 <div class="stats-panel">
+
                     <h3>Statistics</h3>
 
                     <p>
-                        Grid Size:
-                        <span>20 × 20</span>
+                        Grid Size
+                        <span id="gridSizeText">
+                            --
+                        </span>
                     </p>
 
                     <p>
-                        Algorithm:
-                        <span>A*</span>
+                        Algorithm
+                        <span>
+                            A*
+                        </span>
+                    </p>
+
+                    <p>
+                        Status
+                        <span id="Algorithm-status">
+                            Ready
+                        </span>
+                    </p>
+
+                    <p>
+                        Path Length
+                        <span id="pathLengthText">
+                            --
+                        </span>
+                    </p>
+
+                    <p>
+                        Visited Cells
+                        <span id="visitedCellsText">
+                            --
+                        </span>
                     </p>
                 </div>
 
@@ -91,14 +134,27 @@
 
                     <div class="grid-header">
                         <h2>Pathfinding Environment</h2> 
-                        <p class="statusText">A* Navigation Simulation • 20 × 20 Grid</p>
+                        <p class="statusText">A* Navigation Simulation </p>
                     </div>
 
                     <div class="grid"></div>
 
                 </div>
-
             </section>
+            <div class="hiddenToolbar hidden">
+                <button id="obstaclebtn" class="tool">
+                    Wall
+                </button>
+                <button id="erasebtn" class="tool">
+                    Erase
+                </button>
+                <button id="startbtn" class="tool">
+                    Start
+                </button>
+               <button id="goalbtn" class="tool">
+                    Goal
+               </button>
+            </div>
 
         </main>
 

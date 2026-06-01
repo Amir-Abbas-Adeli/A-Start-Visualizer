@@ -1,0 +1,439 @@
+/* =========================
+   CSS VARIABLES (DESIGN SYSTEM)
+========================= */
+
+:root {
+    --bg: #EEF4FA;
+    --panel: #FFFFFF;
+    --panel-border: #D8E3F0;
+    --primary: #2563EB;
+    --primary-hover: #1D4ED8;
+    --text: #1E293B;
+    --muted: #64748B;
+    --tool-bg: #F8FAFC;
+    --hover: #E2E8F0;
+    --shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* =========================
+   RESET & GLOBAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =========================
+   PAGE CONTAINER
+========================= */
+
+.page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 28px;
+}
+
+/* =========================
+   MAIN LAYOUT (FLEX)
+========================= */
+
+.main-layout {
+    display: flex;
+    gap: 28px;
+    align-items: flex-start;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar {
+    width: 320px;
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: sticky;
+    top: 28px;
+}
+
+/* =========================
+   PANEL SECTIONS
+========================= */
+
+.panel-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.panel-section h3 {
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero-section h1 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin: 0 0 8px 0;
+    background: linear-gradient(135deg, var(--text) 0%, var(--primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-section p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* =========================
+   MODE TOGGLE
+========================= */
+
+.mode-toggle {
+    display: flex;
+    gap: 10px;
+}
+
+.mode-btn {
+    flex: 1;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.primary-btn,
+.run-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.primary-btn:hover,
+.run-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+}
+
+.secondary-btn {
+    background: var(--tool-bg);
+    color: var(--text);
+    border: 1px solid var(--panel-border);
+}
+
+.secondary-btn:hover {
+    background: var(--hover);
+    transform: translateY(-1px);
+}
+
+.mode-btn,
+.tool-btn {
+    background: var(--tool-bg);
+    color: var(--text);
+    border: 1px solid var(--panel-border);
+}
+
+.mode-btn:hover,
+.tool-btn:hover {
+    background: var(--hover);
+}
+
+.mode-btn.active,
+.tool-btn.active-tool {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+/* =========================
+   TOOL GROUP
+========================= */
+
+.tool-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* =========================
+   INFO CARD
+========================= */
+
+.info-card {
+    background: #F8FBFF;
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.info-card .label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.85rem;
+}
+
+.info-card .subtext {
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.4;
+}
+
+/* =========================
+   STATS PANEL
+========================= */
+
+.stats-panel {
+    background: var(--tool-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.stats-panel h3 {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.stats-panel p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+}
+
+.stats-panel span {
+    color: var(--text);
+    font-weight: 600;
+}
+
+/* =========================
+   STATUS BOX
+========================= */
+
+.status-box {
+    background: var(--tool-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 14px;
+    padding: 14px;
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* =========================
+   GRID SECTION
+========================= */
+
+.grid-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.grid-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+    width: fit-content;
+}
+
+.grid-header {
+    margin-bottom: 20px;
+}
+
+.grid-header h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.grid-header p {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+/* =========================
+   GRID
+========================= */
+
+.grid {
+    display: grid;
+    gap: 1px;
+    background: #DCE3EA;
+    padding: 12px;
+    border-radius: 14px;
+}
+
+/* =========================
+   CELL STYLES
+========================= */
+
+.cellElement {
+    width: 20px;
+    height: 20px;
+    background: white;
+    transition: all 0.15s ease;
+    border-radius: 3px;
+}
+
+/* Pathfinding States */
+.path {
+    background: white;
+}
+
+.obstacle {
+    background: #475569;
+}
+
+.start {
+    background: #10B981;
+}
+
+.goal {
+    background: #EF4444;
+}
+
+.visited {
+    background: #93C5FD;
+}
+
+.shortestPath {
+    background: #F59E0B;
+}
+
+.current {
+    background: #6366F1;
+    box-shadow: 0 0 0 2px white, 0 0 0 4px #6366F1;
+    transform: scale(1.15);
+    z-index: 10;
+    position: relative;
+    border-radius: 4px;
+}
+
+/* =========================
+   LEGEND (UPDATED)
+========================= */
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    background: var(--tool-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 10px;
+    font-size: 0.75rem;
+    color: var(--text);
+}
+
+.legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.start-box { background: #10B981; }
+.goal-box { background: #EF4444; }
+.obstacle-box { background: #475569; }
+.visited-box { background: #93C5FD; }
+.path-box { background: #F59E0B; }
+.current-box { background: #6366F1; }
+
+/* =========================
+   UTILITY CLASSES
+========================= */
+
+.hidden {
+    display: none;
+}
+
+.text-muted {
+    color: var(--muted);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+    .page-container {
+        padding: 16px;
+    }
+    
+    .main-layout {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        width: 100%;
+        position: static;
+    }
+    
+    .grid-card {
+        width: 100%;
+        overflow-x: auto;
+    }
+    
+    .grid {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .mode-toggle {
+        flex-direction: column;
+    }
+    
+    .legend-item {
+        font-size: 0.7rem;
+        padding: 4px 8px;
+    }
+}

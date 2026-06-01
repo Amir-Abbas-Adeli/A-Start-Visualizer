@@ -38,7 +38,8 @@ body {
 
 .instructions-panel,
 .control-panel,
-.grid-card {
+.grid-card,
+.toolbar {
 
 	background: white;
 
@@ -149,7 +150,7 @@ body {
 
 	display: grid;
 	grid-template-columns: 260px 1fr;
-
+	position: relative;
 	gap: 24px;
 	align-items: start;
 }
@@ -184,7 +185,7 @@ body {
 	height: 48px;
 
 	border: none;
-	border-radius: 12px;
+	border-radius: 10px;
 
 	background: #2563EB;
 	color: white;
@@ -356,4 +357,141 @@ body {
 		align-items: flex-start;
 	}
 }
-```
+
+.grid-modes {
+	display: flex;
+	/*justify-content: space-between;*/
+	gap: 8px;
+}
+
+.grid-modes button {
+	flex: 1;
+}
+
+.hidden {
+	display: none;
+}
+
+.toolbar {
+	display: flex;
+	flex-direction: column;
+	position: absolute;
+	top: 50px;
+	right: 1px;
+	gap: 24px;
+	width: fit-content;
+	padding: 8px;
+	border-radius: 8px;
+}
+
+
+.grid-settings {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.grid-settings label {
+	font-size: 0.9rem;
+	font-weight: 600;
+	color: #374151;
+}
+
+.grid-settings input {
+	height: 44px;
+
+	padding: 0 12px;
+
+	border: 1px solid #E2E8F0;
+	border-radius: 10px;
+
+	background: #F8FAFC;
+
+	font-size: 0.95rem;
+	color: #111827;
+
+	outline: none;
+	transition: border-color 0.2s ease;
+}
+
+.grid-settings input:focus {
+	border-color: #2563EB;
+}
+
+.toolbar {
+	position: absolute;
+
+	top: 40px;
+	right: -4px;
+
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	padding: 8px;
+
+	background: white;
+
+	border: 1px solid #E2E8F0;
+	border-radius: 12px;
+
+	box-shadow: 0 1px 3px rgba(15,23,42,0.04);
+}
+
+
+.tool {
+	width: 48px;
+	height: 48px;
+
+	border: none;
+	border-radius: 10px;
+
+	background: #F8FAFC;
+
+	font-size: 0.9rem;
+
+	cursor: pointer;
+
+	transition: all 0.15s ease;
+}
+
+.tool:hover {
+	background: #EEF2F7;
+}
+
+.tool.active-tool {
+	background: #2563EB;
+	color: white;
+}
+
+#obstaclebtn {
+	background: #495057;
+}
+
+#goalbtn {
+	background: #EB5757;
+}
+
+#startbtn {
+	background: #6FCF97;
+}
+
+/*.start-box {
+	background: #6FCF97;
+}
+
+.goal-box {
+	background: #EB5757;
+}
+
+.obstacle-box {
+	background: #495057;
+}
+
+.visited-box {
+	background: #7CC6FE;
+}
+
+.path-box {
+	background: #F2C94C;
+}*/
